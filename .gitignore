@@ -1,10 +1,9 @@
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-*.egg-info/
+.pytest_cache/
 .venv/
 venv/
-.env
-.env.*
-.vscode/
+.sim.pid
+backend/output/
+backend/tests/_tmp_*/
+frontend/static/aruco/

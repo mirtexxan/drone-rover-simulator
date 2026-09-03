@@ -1,0 +1,68 @@
+{
+  "_comment": "Drone compatto e molto rapido per test di reattivita e passaggi stretti.",
+
+  "model_name": "Racer X4",
+  "description": "Drone leggero, rapido in orizzontale e piu aggressivo in yaw.",
+
+  "physical": {
+    "dimensions": [0.42, 0.12, 0.42]
+  },
+
+  "rotors": {
+    "count": 4,
+    "positions": [
+      [ 0.14, 0.02,  0.14],
+      [-0.14, 0.02,  0.14],
+      [-0.14, 0.02, -0.14],
+      [ 0.14, 0.02, -0.14]
+    ]
+  },
+
+  "control": {
+    "max_horizontal_speed": 6.0,
+    "max_vertical_speed": 3.8,
+    "max_yaw_rate": 130,
+    "responsiveness": 8.0,
+    "vertical_responsiveness": 4.2,
+    "yaw_responsiveness": 3.2
+  },
+
+  "sensors": {
+    "position": { "enabled": true, "source": "physics" },
+    "velocity": { "enabled": true, "source": "physics" },
+    "orientation": { "enabled": true, "source": "physics" },
+    "altimeter": { "enabled": true, "source": "physics" },
+    "proximity_sensors": [
+      { "id": "front_center_proximity", "name": "Front Center", "source": "geometry_cast", "position": [0.0, 0.0, -0.16], "rotation": [0.0, 0.0, 0.0], "max_distance": 5.0, "radius": 0.32 },
+      { "id": "front_left_proximity", "name": "Front Left", "source": "geometry_cast", "position": [0.0, 0.0, -0.16], "rotation": [0.0, -26.0, 0.0], "max_distance": 5.0, "radius": 0.32 },
+      { "id": "front_right_proximity", "name": "Front Right", "source": "geometry_cast", "position": [0.0, 0.0, -0.16], "rotation": [0.0, 26.0, 0.0], "max_distance": 5.0, "radius": 0.32 }
+    ],
+    "camera_sources": [
+      { "id": "front_cam", "camera_id": "front_cam", "source": "mounted_camera", "max_distance": 50.0 },
+      { "id": "bottom_cam", "camera_id": "bottom_cam", "source": "mounted_camera", "max_distance": 32.0 }
+    ]
+  },
+
+  "cameras": [
+    {
+      "id": "front_cam",
+      "name": "Camera Frontale",
+      "position": [0, 0.04, -0.22],
+      "rotation": [0, 0, 0],
+      "fov": 95
+    },
+    {
+      "id": "bottom_cam",
+      "name": "Camera Inferiore",
+      "position": [0, -0.03, 0],
+      "rotation": [-90, 0, 0],
+      "fov": 100
+    }
+  ],
+
+  "visual": {
+    "body_color": "#f25c2a",
+    "rotor_color": "#1a1a1a",
+    "rotor_radius": 0.07
+  }
+}

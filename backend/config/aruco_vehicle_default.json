@@ -1,0 +1,44 @@
+{
+  "model_name": "ArUco Carrier",
+  "description": "Target volante controllabile che mostra un marker ArUco e puo essere usato come bersaglio mobile.",
+  "physical": {
+    "dimensions": [0.35, 0.08, 0.35]
+  },
+  "control": {
+    "max_horizontal_speed": 3.4,
+    "max_vertical_speed": 2.6,
+    "max_yaw_rate": 90,
+    "responsiveness": 5.2,
+    "vertical_responsiveness": 3.2,
+    "yaw_responsiveness": 2.1,
+    "scale_speed": 0.8
+  },
+  "sensors": {
+    "position": { "enabled": true, "source": "physics" },
+    "velocity": { "enabled": true, "source": "physics" },
+    "orientation": { "enabled": true, "source": "physics" },
+    "altimeter": { "enabled": true, "source": "physics" },
+    "camera_sources": [
+      { "id": "front_cam", "camera_id": "front_cam", "source": "mounted_camera", "max_distance": 35.0 }
+    ]
+  },
+  "cameras": [
+    {
+      "id": "front_cam",
+      "name": "Camera Frontale",
+      "position": [0.0, 0.0, -0.22],
+      "rotation": [0, 0, 0],
+      "fov": 80
+    }
+  ],
+  "visual": {
+    "aruco_id": 21,
+    "dict_name": "DICT_4X4_50",
+    "marker_size": [0.9, 0.9],
+    "initial_scale": 1.0,
+    "min_scale": 0.45,
+    "max_scale": 2.4,
+    "double_sided": true,
+    "frame_color": "#202020"
+  }
+}

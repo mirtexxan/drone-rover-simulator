@@ -1,0 +1,73 @@
+{
+  "_comment": "Percorso a ostacoli per testare cambio scena, passaggi stretti e slalom.",
+
+  "name": "Percorso a Ostacoli",
+  "description": "Corridoi, chicane e passaggi stretti per provare collisioni e cambio scena runtime.",
+
+  "ground": {
+    "width": 70,
+    "depth": 70,
+    "color": "#536b45",
+    "grid": true,
+    "grid_color": "#34462f"
+  },
+
+  "ambient_light": {
+    "color": "#fff8e8",
+    "intensity": 0.58
+  },
+
+  "directional_light": {
+    "color": "#ffffff",
+    "intensity": 0.88,
+    "position": [14, 24, 8]
+  },
+
+  "obstacles": [
+    { "id": "gate_1_l", "type": "box", "position": [-6, 1.2, -6], "size": [0.5, 2.4, 4], "color": "#845ec2", "mass": 0 },
+    { "id": "gate_1_r", "type": "box", "position": [-2, 1.2, -6], "size": [0.5, 2.4, 4], "color": "#845ec2", "mass": 0 },
+    { "id": "slalom_1", "type": "box", "position": [3, 0.75, -4], "size": [1.2, 1.5, 1.2], "color": "#ff9671", "mass": 0 },
+    { "id": "slalom_2", "type": "box", "position": [0, 0.75, 0], "size": [1.2, 1.5, 1.2], "color": "#ff9671", "mass": 0 },
+    { "id": "slalom_3", "type": "box", "position": [3, 0.75, 4], "size": [1.2, 1.5, 1.2], "color": "#ff9671", "mass": 0 },
+    { "id": "lane_wall_a", "type": "box", "position": [8, 1.5, -1], "size": [0.5, 3, 10], "color": "#4d8076", "mass": 0 },
+    { "id": "lane_wall_b", "type": "box", "position": [12, 1.5, 1], "size": [0.5, 3, 10], "color": "#4d8076", "mass": 0 },
+    { "id": "pillar_a", "type": "cylinder", "position": [-10, 1, 6], "radius": 0.7, "height": 2, "color": "#8b8b8b", "mass": 0 },
+    { "id": "pillar_b", "type": "cylinder", "position": [-7, 1, 9], "radius": 0.7, "height": 2, "color": "#8b8b8b", "mass": 0 },
+    { "id": "boulder_a", "type": "sphere", "position": [10, 0.8, 9], "radius": 0.8, "color": "#5e5e5e", "mass": 0 }
+  ],
+
+  "vehicles": [
+    {
+      "id": "drone_1",
+      "type": "drone",
+      "position": [-12, 2.2, -12],
+      "rotation": [0, 0, 0],
+      "config_file": "drone_default.json",
+      "script": null
+    },
+    {
+      "id": "racer_1",
+      "type": "drone",
+      "position": [-9, 2.2, -12],
+      "rotation": [0, 0, 0],
+      "config_file": "drone_racer.json",
+      "script": null
+    },
+    {
+      "id": "rover_1",
+      "type": "rover",
+      "position": [-12, 0.1, -8],
+      "rotation": [0, 0, 0],
+      "config_file": "rover_default.json",
+      "script": null
+    },
+    {
+      "id": "scout_1",
+      "type": "rover",
+      "position": [-9, 0.1, -8],
+      "rotation": [0, 0, 0],
+      "config_file": "rover_scout.json",
+      "script": null
+    }
+  ]
+}

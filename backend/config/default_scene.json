@@ -1,0 +1,88 @@
+{
+  "_comment": "Configurazione scena di default. Tutte le unità in metri.",
+
+  "name": "Arena di Test",
+  "description": "Scena base con alcuni ostacoli per provare drone e rover.",
+
+  "ground": {
+    "width": 50,
+    "depth": 50,
+    "color": "#4a7c59",
+    "grid": true,
+    "grid_color": "#3a6c49"
+  },
+
+  "ambient_light": {
+    "color": "#ffffff",
+    "intensity": 0.6
+  },
+
+  "directional_light": {
+    "color": "#ffffff",
+    "intensity": 0.8,
+    "position": [10, 20, 10]
+  },
+
+  "obstacles": [
+    {
+      "id": "wall_1",
+      "type": "box",
+      "position": [8, 1.5, 0],
+      "size": [0.5, 3, 6],
+      "color": "#aa5555",
+      "mass": 0
+    },
+    {
+      "id": "crate_1",
+      "type": "box",
+      "position": [-3, 0.5, 5],
+      "size": [1, 1, 1],
+      "color": "#c89640",
+      "mass": 0
+    },
+    {
+      "id": "crate_2",
+      "type": "box",
+      "position": [-3, 0.5, 3],
+      "size": [1, 1, 1],
+      "color": "#c89640",
+      "mass": 0
+    },
+    {
+      "id": "pillar_1",
+      "type": "cylinder",
+      "position": [5, 1, -5],
+      "radius": 0.5,
+      "height": 2,
+      "color": "#888888",
+      "mass": 0
+    },
+    {
+      "id": "boulder_1",
+      "type": "sphere",
+      "position": [-6, 0.6, -4],
+      "radius": 0.6,
+      "color": "#666666",
+      "mass": 0
+    }
+  ],
+
+  "vehicles": [
+    {
+      "id": "drone_1",
+      "type": "drone",
+      "position": [0, 2, 0],
+      "rotation": [0, 0, 0],
+      "config_file": "drone_default.json",
+      "script": null
+    },
+    {
+      "id": "rover_1",
+      "type": "rover",
+      "position": [0, 0.1, 5],
+      "rotation": [0, 0, 0],
+      "config_file": "rover_default.json",
+      "script": null
+    }
+  ]
+}

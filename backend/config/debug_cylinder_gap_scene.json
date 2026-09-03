@@ -1,0 +1,73 @@
+{
+  "_comment": "Scena debug per verificare aria e contatto tangenziale contro cilindri.",
+
+  "name": "Debug: Cilindro Gap",
+  "description": "Rover e drone vicini a cilindri isolati per osservare aria, snap e contatto reale su primitive rounded.",
+
+  "ground": {
+    "width": 40,
+    "depth": 40,
+    "color": "#455a64",
+    "grid": true,
+    "grid_color": "#2f3f46"
+  },
+
+  "ambient_light": {
+    "color": "#ffffff",
+    "intensity": 0.62
+  },
+
+  "directional_light": {
+    "color": "#ffffff",
+    "intensity": 0.82,
+    "position": [12, 20, 10]
+  },
+
+  "obstacles": [
+    {
+      "id": "pillar_center",
+      "type": "cylinder",
+      "position": [0.0, 1.0, -1.5],
+      "radius": 0.7,
+      "height": 2.0,
+      "color": "#8a8a8a",
+      "mass": 0
+    },
+    {
+      "id": "pillar_offset",
+      "type": "cylinder",
+      "position": [3.0, 1.0, -1.5],
+      "radius": 0.7,
+      "height": 2.0,
+      "color": "#9c9c9c",
+      "mass": 0
+    },
+    {
+      "id": "marker_box",
+      "type": "box",
+      "position": [-3.0, 0.3, -1.5],
+      "size": [0.8, 0.6, 0.8],
+      "color": "#ad6a43",
+      "mass": 0
+    }
+  ],
+
+  "vehicles": [
+    {
+      "id": "rover_1",
+      "type": "rover",
+      "position": [0.0, 0.1, 3.5],
+      "rotation": [0, 0, 0],
+      "config_file": "rover_default.json",
+      "script": null
+    },
+    {
+      "id": "drone_1",
+      "type": "drone",
+      "position": [3.0, 2.0, 3.5],
+      "rotation": [0, 0, 0],
+      "config_file": "drone_default.json",
+      "script": null
+    }
+  ]
+}

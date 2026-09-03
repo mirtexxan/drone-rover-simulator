@@ -1,0 +1,68 @@
+{
+  "_comment": "Configurazione drone arcade. Parametri usati dal modello velocity-based.",
+
+  "model_name": "QuadX Standard",
+  "description": "Drone quadricottero, controllo arcade.",
+
+  "physical": {
+    "dimensions": [0.5, 0.15, 0.5]
+  },
+
+  "rotors": {
+    "count": 4,
+    "positions": [
+      [ 0.15, 0.02,  0.15],
+      [-0.15, 0.02,  0.15],
+      [-0.15, 0.02, -0.15],
+      [ 0.15, 0.02, -0.15]
+    ]
+  },
+
+  "control": {
+    "max_horizontal_speed": 4.5,
+    "max_vertical_speed": 3.0,
+    "max_yaw_rate": 90,
+    "responsiveness": 6.0,
+    "vertical_responsiveness": 3.0,
+    "yaw_responsiveness": 2.25
+  },
+
+  "sensors": {
+    "position": { "enabled": true, "source": "physics" },
+    "velocity": { "enabled": true, "source": "physics" },
+    "orientation": { "enabled": true, "source": "physics" },
+    "altimeter": { "enabled": true, "source": "physics" },
+    "proximity_sensors": [
+      { "id": "front_center_proximity", "name": "Front Center", "source": "geometry_cast", "position": [0.0, 0.0, -0.18], "rotation": [0.0, 0.0, 0.0], "max_distance": 4.5, "radius": 0.35 },
+      { "id": "front_left_proximity", "name": "Front Left", "source": "geometry_cast", "position": [0.0, 0.0, -0.18], "rotation": [0.0, -28.0, 0.0], "max_distance": 4.5, "radius": 0.35 },
+      { "id": "front_right_proximity", "name": "Front Right", "source": "geometry_cast", "position": [0.0, 0.0, -0.18], "rotation": [0.0, 28.0, 0.0], "max_distance": 4.5, "radius": 0.35 }
+    ],
+    "camera_sources": [
+      { "id": "front_cam", "camera_id": "front_cam", "source": "mounted_camera", "max_distance": 45.0 },
+      { "id": "bottom_cam", "camera_id": "bottom_cam", "source": "mounted_camera", "max_distance": 30.0 }
+    ]
+  },
+
+  "cameras": [
+    {
+      "id": "front_cam",
+      "name": "Camera Frontale",
+      "position": [0, 0.05, -0.25],
+      "rotation": [0, 0, 0],
+      "fov": 90
+    },
+    {
+      "id": "bottom_cam",
+      "name": "Camera Inferiore",
+      "position": [0, -0.04, 0],
+      "rotation": [-90, 0, 0],
+      "fov": 90
+    }
+  ],
+
+  "visual": {
+    "body_color": "#2288cc",
+    "rotor_color": "#333333",
+    "rotor_radius": 0.08
+  }
+}

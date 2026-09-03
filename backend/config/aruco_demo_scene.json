@@ -1,0 +1,109 @@
+{
+  "name": "Aruco Demo",
+  "description": "Scene with static ArUco markers, a controllable ArUco target, an autonomous drone follower, an autonomous rover follower with top camera, and a manual spotter drone.",
+  "ground": {
+    "width": 24,
+    "depth": 24
+  },
+  "ambient_light": {
+    "color": "#ffffff",
+    "intensity": 0.8
+  },
+  "directional_light": {
+    "color": "#fff5d6",
+    "intensity": 1.0,
+    "position": [8, 12, 6]
+  },
+  "obstacles": [],
+  "aruco_markers": [
+    {
+      "id": "marker_static_7",
+      "aruco_id": 7,
+      "position": [0.0, 2.5, -3.0],
+      "rotation": [0, 180, 0],
+      "size": [0.9, 0.9],
+      "double_sided": true
+    },
+    {
+      "id": "marker_static_18",
+      "aruco_id": 18,
+      "position": [3.0, 2.0, -1.5],
+      "rotation": [0, 180, 0],
+      "size": [0.7, 0.7],
+      "double_sided": true
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "drone_aruco_follower",
+      "type": "drone",
+      "position": [0.0, 2.0, 5.0],
+      "rotation": [0, 0, 0],
+      "config_file": "drone_default.json",
+      "script": "scripting/examples/aruco_follow_drone.py",
+      "script_config": {
+        "camera_id": "front_cam",
+        "target_vehicle_id": "aruco_target_1",
+        "detector_interval": 0.15,
+        "detector_width": 480,
+        "detector_height": 360,
+        "raw_camera_resolution": [640, 360],
+        "raw_camera_fps": 12,
+        "search_activation_delay": 0.65,
+        "search_yaw_rate": 0.16,
+        "target_bbox_area": 0.035,
+        "stop_bbox_area": 0.075,
+        "cruise_altitude": 2.0,
+        "raw_camera_sources": ["front_cam"]
+      }
+    },
+    {
+      "id": "aruco_target_1",
+      "type": "aruco_vehicle",
+      "position": [0.0, 2.0, 0.0],
+      "rotation": [0, 180, 0],
+      "config_file": "aruco_vehicle_default.json",
+      "script": null
+    },
+    {
+      "id": "drone_aruco_spotter",
+      "type": "drone",
+      "position": [3.5, 2.0, 5.0],
+      "rotation": [0, -20, 0],
+      "config_file": "drone_default.json",
+      "script": "scripting/examples/aruco_spotter_drone.py",
+      "script_config": {
+        "camera_id": "front_cam",
+        "target_marker_id": 21,
+        "detector_interval": 0.15,
+        "detector_width": 480,
+        "detector_height": 360,
+        "raw_camera_resolution": [640, 360],
+        "raw_camera_fps": 12,
+        "raw_camera_sources": ["front_cam"]
+      }
+    },
+    {
+      "id": "rover_1",
+      "type": "rover",
+      "position": [0.0, 0.1, 7.0],
+      "rotation": [0, 180, 0],
+      "config_file": "rover_default.json",
+      "script": "scripting/examples/aruco_follow_rover.py",
+      "script_config": {
+        "camera_id": "up_cam",
+        "target_vehicle_id": "aruco_target_1",
+        "detector_interval": 0.12,
+        "detector_width": 480,
+        "detector_height": 360,
+        "raw_camera_resolution": [640, 360],
+        "raw_camera_fps": 12,
+        "target_bbox_area": 0.02,
+        "stop_bbox_area": 0.06,
+        "avoid_distance": 1.0,
+        "clear_distance": 1.45,
+        "raw_camera_sources": ["up_cam"]
+      }
+    }
+  ]
+}

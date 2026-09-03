@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone & Rover Simulator</title>
+    <style>
+        /* ── Reset e base ── */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            width: 100%; height: 100%; 
+            overflow: hidden; 
+            background: #1a1a2e;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        /* ── Canvas Three.js: occupa tutto lo schermo ── */
+        #viewport {
+            width: 100%; height: 100%;
+            display: block;
+        }
+
+        #fpv-overlay-viewport {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .camera-cv-bbox {
+            position: absolute;
+            border: 2px solid #ffb703;
+            border-radius: 8px;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.45);
+            background: rgba(255, 183, 3, 0.08);
+        }
+
+        .camera-cv-bbox.hidden {
+            display: none;
+        }
+
+        .camera-cv-bbox-label {
+            position: absolute;
+            top: -24px;
+            left: 0;
+            padding: 3px 8px;
+            border-radius: 999px;
+            color: #09111d;
+            font-size: 11px;
+            font-family: 'Consolas', monospace;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* ── HUD overlay in alto a sinistra ── */
+        #hud {
+            position: absolute;
+            top: 10px; left: 10px;
+            color: #00ff88;
+            font-size: 13px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            line-height: 1.6;
+        }
+
+        #hud-version {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 10px;
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            border-radius: 999px;
+            background: rgba(8, 20, 18, 0.72);
+            color: #9fffd0;
+            font-size: 11px;
+            font-family: 'Consolas', monospace;
+            letter-spacing: 0.04em;
+            pointer-events: none;
+        }
+
+        #hud-panel-toggle {
+            position: absolute;
+            top: 54px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(180, 220, 255, 0.35);
+            border-radius: 50%;
+            background: rgba(10, 18, 30, 0.78);
+            color: #d8f1ff;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        #hud-panel-toggle.active {
+            background: rgba(42, 74, 112, 0.88);
+        }
+
+        #scene-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: min(360px, 88vw);
+            height: 100%;
+            padding: 22px 18px 18px;
+            background: linear-gradient(180deg, rgba(9, 15, 25, 0.95), rgba(18, 27, 41, 0.96));
+            border-left: 1px solid rgba(144, 194, 255, 0.18);
+            color: #eef6ff;
+            transform: translateX(100%);
+            transition: transform 180ms ease;
+            z-index: 15;
+            overflow-y: auto;
+        }
+
+        #scene-panel.open {
+            transform: translateX(0);
+        }
+
+        .scene-panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .scene-panel-description {
+            color: #a8bdd5;
+            font-size: 13px;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+
+        .scene-panel-section {
+            margin-bottom: 22px;
+        }
+
+        .scene-panel-section h3 {
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #8cb8e8;
+            margin-bottom: 10px;
+        }
+
+        .scene-panel-select,
+        .scene-panel-textarea,
+        .scene-panel-button,
+        .scene-panel-action,
+        .scene-panel-remove {
+            width: 100%;
+            border: 1px solid rgba(151, 198, 255, 0.22);
+            background: rgba(255, 255, 255, 0.05);
+            color: #eef6ff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font: inherit;
+        }
+
+        .scene-panel-select {
+            appearance: none;
+            background:
+                linear-gradient(180deg, rgba(21, 34, 52, 0.96), rgba(14, 24, 38, 0.96));
+            color: #eef6ff;
+        }
+
+        .scene-panel-select option {
+            background: #132234;
+            color: #eef6ff;
+        }
+
+        .scene-panel-textarea {
+            min-height: 104px;
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        .scene-panel-button,
+        .scene-panel-action,
+        .scene-panel-remove {
+            cursor: pointer;
+        }
+
+        .scene-panel-button,
+        .scene-panel-action {
+            background: rgba(74, 128, 194, 0.18);
+        }
+
+        .scene-panel-stack {
+            display: grid;
+            gap: 10px;
+        }
+
+        .scene-panel-vehicle-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid rgba(151, 198, 255, 0.14);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .scene-panel-vehicle-label {
+            color: #d5e6f7;
+            font-size: 13px;
+        }
+
+        .scene-panel-vehicle-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .scene-panel-script-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            border: 1px solid transparent;
+        }
+
+        .scene-panel-script-badge.active {
+            background: rgba(26, 138, 91, 0.2);
+            border-color: rgba(112, 233, 176, 0.35);
+            color: #b8ffd8;
+        }
+
+        .scene-panel-script-badge.inactive {
+            background: rgba(161, 112, 36, 0.2);
+            border-color: rgba(250, 206, 126, 0.35);
+            color: #ffd79c;
+        }
+
+        .scene-panel-script-badge.none {
+            background: rgba(132, 149, 173, 0.14);
+            border-color: rgba(180, 198, 221, 0.22);
+            color: #d0dcec;
+        }
+
+        .scene-panel-script-toggle {
+            width: auto;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .scene-panel-script-toggle.pause {
+            background: rgba(160, 95, 57, 0.22);
+            border-color: rgba(255, 181, 134, 0.24);
+            color: #ffd5ba;
+        }
+
+        .scene-panel-script-toggle.resume {
+            background: rgba(38, 113, 86, 0.24);
+            border-color: rgba(121, 234, 191, 0.24);
+            color: #bbffe0;
+        }
+
+        .scene-panel-remove {
+            width: auto;
+            padding: 8px 12px;
+            background: rgba(170, 74, 74, 0.22);
+        }
+
+        .scene-panel-debug-status {
+            color: #9fb6ce;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .scene-panel-debug-status.error {
+            color: #ffb6b6;
+        }
+
+        .scene-panel-debug-status.success {
+            color: #baf5cb;
+        }
+
+        /* ── Info connessione ── */
+        #connection-status {
+            position: absolute;
+            top: 10px; right: 10px;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: 'Consolas', monospace;
+        }
+        .connected { background: #00ff8833; color: #00ff88; border: 1px solid #00ff88; }
+        .disconnected { background: #ff444433; color: #ff4444; border: 1px solid #ff4444; }
+
+        /* ── Pannello controlli in basso ── */
+        #controls-help {
+            position: absolute;
+            bottom: 10px; left: 50%;
+            transform: translateX(-50%);
+            color: #aaaacc;
+            font-size: 11px;
+            font-family: 'Consolas', monospace;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .hud-script-active,
+        .hud-script-inactive,
+        .hud-script-none {
+            font-weight: 700;
+        }
+
+        .hud-script-active {
+            color: #89ffbf;
+        }
+
+        .hud-script-inactive {
+            color: #ffd38f;
+        }
+
+        .hud-script-none {
+            color: #d6e2ea;
+        }
+
+        .hud-vision-active,
+        .hud-vision-idle,
+        .hud-vision-off {
+            font-weight: 700;
+        }
+
+        .hud-vision-active {
+            color: #7fd8ff;
+        }
+
+        .hud-vision-idle {
+            color: #ffd38f;
+        }
+
+        .hud-vision-off {
+            color: #d6e2ea;
+        }
+
+        #hud-event-toast {
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 194, 122, 0.45);
+            background: rgba(48, 20, 8, 0.86);
+            color: #ffe1b6;
+            font-size: 12px;
+            font-family: 'Consolas', monospace;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 140ms ease, transform 140ms ease;
+            z-index: 25;
+        }
+
+        #hud-event-toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #hud-event-toast.warning {
+            border-color: rgba(255, 194, 122, 0.45);
+            background: rgba(48, 20, 8, 0.86);
+            color: #ffe1b6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas dove Three.js renderizza -->
+    <canvas id="viewport"></canvas>
+
+    <!-- HUD informativo -->
+    <div id="hud">
+        <div id="hud-vehicle">Veicolo: -</div>
+        <div id="hud-position">Pos: -</div>
+        <div id="hud-speed">Vel: -</div>
+        <div id="hud-script" class="hud-script-none">Script: nessuno</div>
+        <div id="hud-vision" class="hud-vision-off">Vision: off</div>
+        <div id="hud-camera">Camera: Segui</div>
+        <div id="hud-fps">FPS: -</div>
+    </div>
+
+    <!-- Stato connessione -->
+    <div id="connection-status" class="disconnected">Disconnesso</div>
+
+    <div id="hud-event-toast" class="hud-event-toast"></div>
+
+    <div id="hud-version">Versione UI: -</div>
+
+    <button id="hud-panel-toggle" type="button" aria-label="Apri pannello scena">&#9881;</button>
+
+    <aside id="scene-panel" aria-label="Pannello scena">
+        <div class="scene-panel-title" id="scene-panel-scene-title">Scena</div>
+        <div class="scene-panel-description" id="scene-panel-scene-description">Gestione scena e mezzi.</div>
+
+        <section class="scene-panel-section">
+            <h3>Carica Scena</h3>
+            <div class="scene-panel-stack">
+                <select id="scene-panel-scene-select" class="scene-panel-select"></select>
+                <button id="scene-panel-load-scene" type="button" class="scene-panel-button">Carica scena</button>
+            </div>
+        </section>
+
+        <section class="scene-panel-section">
+            <h3>Aggiungi Mezzo</h3>
+            <div id="scene-panel-template-list" class="scene-panel-stack"></div>
+        </section>
+
+        <section class="scene-panel-section">
+            <h3>Mezzi Attivi</h3>
+            <div id="scene-panel-vehicle-list" class="scene-panel-stack"></div>
+        </section>
+
+        <section id="scene-panel-debug-note-section" class="scene-panel-section" hidden>
+            <h3>Note Timing Debug</h3>
+            <div class="scene-panel-stack">
+                <textarea id="scene-panel-debug-note-input" class="scene-panel-textarea" placeholder="Scrivi cosa stai facendo prima di eseguire il test..."></textarea>
+                <button id="scene-panel-debug-note-send" type="button" class="scene-panel-button">Invia nota nel log</button>
+                <div id="scene-panel-debug-note-status" class="scene-panel-debug-status"></div>
+            </div>
+        </section>
+    </aside>
+
+    <!-- Aiuto controlli -->
+    <div id="controls-help">
+        WASD: Muovi mezzo | Space/Shift: Su/Giù | Q/E: Ruota/Sterza | Tab: Cambia veicolo | C: Cambia camera | V: Cambia FPV | M: Sospendi/Resume script | Freecam: IJKL Y/H U/O
+    </div>
+
+    <!--
+        Import map per Three.js da CDN.
+        Nessun build step necessario: il browser carica i moduli ES direttamente.
+        Versione fissata per riproducibilità.
+    -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- Entry point dell'applicazione frontend -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
+    <div id="fpv-overlay-viewport"></div>

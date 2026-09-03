@@ -1,0 +1,153 @@
+{
+    "version": "0.2.0",
+    "inputs": [
+        {
+            "id": "studentSceneFile",
+            "type": "pickString",
+            "description": "Scegli la scena da avviare",
+            "options": [
+                "config/student_playground_scene.json",
+                "config/aruco_demo_scene.json",
+                "config/labyrinth_scene.json",
+                "config/default_scene.json",
+                "config/obstacle_course_scene.json",
+                "config/debug_cylinder_gap_scene.json",
+                "config/debug_glancing_box_scene.json",
+                "config/debug_vehicle_stack_scene.json"
+            ],
+            "default": "config/student_playground_scene.json"
+        }
+    ],
+    "configurations": [
+        {
+            "name": "Studenti: Playground",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/main.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "config/student_playground_scene.json"
+            ],
+            "env": {
+                "SIM_PORT": "8080",
+                "SIM_CAMERA_PORT": "8081"
+            }
+        },
+        {
+            "name": "Studenti: ArUco Demo",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/main.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "config/aruco_demo_scene.json"
+            ],
+            "env": {
+                "SIM_PORT": "8080",
+                "SIM_CAMERA_PORT": "8081"
+            }
+        },
+        {
+            "name": "Studenti: Scena Di Default",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/main.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "config/default_scene.json"
+            ],
+            "env": {
+                "SIM_PORT": "8080",
+                "SIM_CAMERA_PORT": "8081"
+            }
+        },
+        {
+            "name": "Studenti: Scegli Scena",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/main.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "${input:studentSceneFile}"
+            ],
+            "env": {
+                "SIM_PORT": "8080",
+                "SIM_CAMERA_PORT": "8081"
+            }
+        },
+        {
+            "name": "Docente/Debug: Con Timing",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/main.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "args": [
+                "config/student_playground_scene.json"
+            ],
+            "env": {
+                "SIM_PORT": "8080",
+                "SIM_CAMERA_PORT": "8081",
+                "SIM_TIMING": "1",
+                "SIM_TIMING_OUTPUT": "${workspaceFolder}/backend/output/timing"
+            }
+        },
+        {
+            "name": "Docente/Profiling: Playground Full Stack",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/main.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "args": [
+                "config/student_playground_scene.json"
+            ],
+            "env": {
+                "SIM_PORT": "8080",
+                "SIM_CAMERA_PORT": "8081",
+                "SIM_TIMING": "1",
+                "SIM_TIMING_OUTPUT": "${workspaceFolder}/backend/output/timing",
+                "SIM_DEBUG_RAW": "1"
+            },
+            "serverReadyAction": {
+                "pattern": "App principale:\\s+(http://\\S+)",
+                "uriFormat": "%s/?debug=1",
+                "action": "openExternally"
+            }
+        },
+        {
+            "name": "Docente/Profiling: Scegli Scena",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/main.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "args": [
+                "${input:studentSceneFile}"
+            ],
+            "env": {
+                "SIM_PORT": "8080",
+                "SIM_CAMERA_PORT": "8081",
+                "SIM_TIMING": "1",
+                "SIM_TIMING_OUTPUT": "${workspaceFolder}/backend/output/timing",
+                "SIM_DEBUG_RAW": "1"
+            },
+            "serverReadyAction": {
+                "pattern": "App principale:\\s+(http://\\S+)",
+                "uriFormat": "%s/?debug=1",
+                "action": "openExternally"
+            }
+        }
+    ]
+}

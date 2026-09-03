@@ -1,0 +1,6 @@
+# Dipendenze di sviluppo e test per il backend
+#
+# Installare con:
+#   python -m pip install -r requirements.txt -r requirements-dev.txt
+
+pytest>=8.0.0

@@ -1,0 +1,71 @@
+{
+  "_comment": "Scena debug per contatti mezzo-mezzo e penetrazione verticale leggera.",
+
+  "name": "Debug: Mezzi Vicini",
+  "description": "Due rover e un drone in area stretta per provocare contatti ripetuti, sfregamenti e piccole penetrazioni verticali.",
+
+  "ground": {
+    "width": 32,
+    "depth": 32,
+    "color": "#516046",
+    "grid": true,
+    "grid_color": "#36412f"
+  },
+
+  "ambient_light": {
+    "color": "#ffffff",
+    "intensity": 0.6
+  },
+
+  "directional_light": {
+    "color": "#ffffff",
+    "intensity": 0.82,
+    "position": [10, 18, 8]
+  },
+
+  "obstacles": [
+    {
+      "id": "lane_left",
+      "type": "box",
+      "position": [-1.4, 0.75, 0.0],
+      "size": [0.5, 1.5, 8.0],
+      "color": "#6e7681",
+      "mass": 0
+    },
+    {
+      "id": "lane_right",
+      "type": "box",
+      "position": [1.4, 0.75, 0.0],
+      "size": [0.5, 1.5, 8.0],
+      "color": "#6e7681",
+      "mass": 0
+    }
+  ],
+
+  "vehicles": [
+    {
+      "id": "rover_1",
+      "type": "rover",
+      "position": [0.0, 0.1, 2.6],
+      "rotation": [0, 180, 0],
+      "config_file": "rover_default.json",
+      "script": null
+    },
+    {
+      "id": "scout_1",
+      "type": "rover",
+      "position": [0.0, 0.1, -0.2],
+      "rotation": [0, 0, 0],
+      "config_file": "rover_scout.json",
+      "script": null
+    },
+    {
+      "id": "drone_1",
+      "type": "drone",
+      "position": [0.0, 0.85, 1.2],
+      "rotation": [0, 180, 0],
+      "config_file": "drone_default.json",
+      "script": null
+    }
+  ]
+}

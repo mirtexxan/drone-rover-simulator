@@ -1,0 +1,108 @@
+{
+  "_comment": "Scena playground per studenti: piu mezzi, script configurati e comportamenti subito visibili.",
+  "name": "Student Playground",
+  "description": "Scena pronta per giocare con script e script_config senza toccare il motore.",
+  "ground": {
+    "width": 60,
+    "depth": 60,
+    "color": "#4a7c59",
+    "grid": true,
+    "grid_color": "#3a6c49"
+  },
+  "ambient_light": {
+    "color": "#ffffff",
+    "intensity": 0.7
+  },
+  "directional_light": {
+    "color": "#ffffff",
+    "intensity": 0.9,
+    "position": [12, 24, 10]
+  },
+  "obstacles": [
+    {
+      "id": "crate_a",
+      "type": "box",
+      "position": [-4, 0.5, 2],
+      "size": [1.2, 1.0, 1.2],
+      "color": "#c89640",
+      "mass": 0
+    },
+    {
+      "id": "crate_b",
+      "type": "box",
+      "position": [5, 0.5, -1],
+      "size": [1.2, 1.0, 1.2],
+      "color": "#c89640",
+      "mass": 0
+    },
+    {
+      "id": "pillar_center",
+      "type": "cylinder",
+      "position": [0, 1.0, 6],
+      "radius": 0.6,
+      "height": 2.0,
+      "color": "#777777",
+      "mass": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "target_patrol",
+      "type": "drone",
+      "position": [0, 2, 0],
+      "rotation": [0, 0, 0],
+      "config_file": "drone_default.json",
+      "script": "scripting/examples/simple_patrol.py",
+      "script_config": {
+        "target_altitude": 3.2,
+        "cruise_speed": 0.62,
+        "turn_rate": 0.68,
+        "leg_duration": 2.4,
+        "detector_interval": 0.18,
+        "raw_camera_sources": ["front_cam"]
+      }
+    },
+    {
+      "id": "follower_1",
+      "type": "rover",
+      "position": [0, 0.1, 6],
+      "rotation": [0, 0, 0],
+      "config_file": "rover_default.json",
+      "script": "scripting/examples/target_follow_rover.py",
+      "script_config": {
+        "target_bbox_area": 0.022,
+        "stop_bbox_area": 0.06,
+        "max_throttle": 0.88,
+        "steering_gain": 1.2,
+        "detector_interval": 0.14,
+        "raw_camera_sources": ["front_cam", "up_cam"]
+      }
+    },
+    {
+      "id": "zigzag_1",
+      "type": "rover",
+      "position": [-7, 0.1, 9],
+      "rotation": [0, 0, 0],
+      "config_file": "rover_scout.json",
+      "script": "scripting/examples/rover_zigzag.py",
+      "script_config": {
+        "cruise_throttle": 0.72,
+        "steering_amplitude": 0.86,
+        "switch_interval": 1.15
+      }
+    },
+    {
+      "id": "spin_1",
+      "type": "drone",
+      "position": [6, 2, 8],
+      "rotation": [0, 0, 0],
+      "config_file": "drone_racer.json",
+      "script": "scripting/examples/drone_takeoff_spin.py",
+      "script_config": {
+        "target_altitude": 2.9,
+        "yaw_rate": 0.55,
+        "forward_speed": 0.12
+      }
+    }
+  ]
+}

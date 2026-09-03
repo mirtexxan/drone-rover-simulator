@@ -1,0 +1,12 @@
+# Dipendenze Python per il backend del simulatore
+#
+# Installare con: pip install -r requirements.txt
+
+# Server HTTP + WebSocket asincrono - serve frontend e comunica col browser
+aiohttp>=3.9.0
+
+# Calcolo numerico - usato per trasformazioni e fisica arcade
+numpy>=1.24.0
+
+# Generazione/detection marker ArUco lato backend
+opencv-contrib-python>=4.8.0
